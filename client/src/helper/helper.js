@@ -1,38 +1,29 @@
-import { useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
-import axios from 'axios'
+import axios from 'axios';
 
-export function attempts_Number(result){
-  return result.filter(r => r !== undefined).length;
-}
+const API_URL = import.meta.env.VITE_API_BASE_URL;
 
-export function earnPoints_Number(result, answers, point){
-  return result
-    .map((element, i) => answers[i] === element)
-    .filter(Boolean)
-    .map(() => point)
-    .reduce((prev, curr) => prev + curr, 0);
-}
-
-export function flagResult(totalPoints, earnPoints){
-  return earnPoints >= totalPoints * 0.5; // 50% pass
-}
-
-/** check user auth  */
-export function CheckUserExist({ children }){
-    const auth = useSelector(state => state.result.userId)
-    return auth ? children : <Navigate to={'/'} replace={true}></Navigate>
-}
-
-/** get server data */
-export async function getServerData(url, callback){
-    const data = await (await axios.get(url))?.data;
+export async function getServerData(url, callback) {
+  try {
+    const token = localStorage.getItem('adminToken');
+    const headers = token ? { 'x-auth-token': token } : {};
+    
+    const { data } = await axios.get(`${API_URL}${url}`, { headers });
     return callback ? callback(data) : data;
+  } catch (error) {
+    console.error('GET Error:', error);
+    throw error;
+  }
 }
 
-
-/** post server data */
-export async function postServerData(url, result, callback){
-    const data = await (await axios.post(url, result))?.data;
+export async function postServerData(url, result, callback) {
+  try {
+    const token = localStorage.getItem('adminToken');
+    const headers = token ? { 'x-auth-token': token } : {};
+    
+    const { data } = await axios.post(`${API_URL}${url}`, result, { headers });
     return callback ? callback(data) : data;
+  } catch (error) {
+    console.error('POST Error:', error);
+    throw error;
+  }
 }

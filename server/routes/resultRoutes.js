@@ -1,16 +1,22 @@
 import express from 'express';
 import {
-  saveResult,
   getResults,
-  deleteAllResults,
-  deleteResultById,
-} from '../controllers/routerController.js';
+  saveResult,
+  deleteResultById
+} from '../controllers/resultController.js';
 
 const router = express.Router();
 
+// Save a new result
 router.post('/', saveResult);
-router.get('/', getResults);
-router.delete('/', deleteAllResults);
+
+// Get all results or filter by ?username=
+router.get('/', (req, res, next) => {
+  console.log('GET /api/results hit');
+  next();
+}, getResults);
+
+// Delete a result by ID (no admin check)
 router.delete('/:id', deleteResultById);
 
 export default router;

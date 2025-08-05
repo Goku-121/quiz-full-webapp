@@ -2,7 +2,10 @@ const questions = [
   {
     id: 1,
     question: "Which HTML tag is used to link a CSS file?",
-    options: ["<style>", "<link>", "<script>", "<css>"]
+    options: ["<style>",
+      "<link>",
+      "<script>",
+      "<css>"]
   },
   {
     id: 2,

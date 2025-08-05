@@ -1,16 +1,20 @@
-import React, { useRef, useContext } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { UserContext } from './UserContext';
-import'../styles/forol.css'
+import { useUserContext } from '../../contexts/UserContext';
+import '../../styles/quiz.css';
+
 export default function Main() {
   const inputRef = useRef(null);
-  const { setUserId } = useContext(UserContext);
+  const { setUserId } = useUserContext();
 
   function startQuiz() {
-    if (inputRef.current?.value) {
-      setUserId(inputRef.current.value);
+    const inputValue = inputRef.current?.value;
+    const isValid = /^\d{12}$/.test(inputValue); // ✅ Checks for exactly 12 digits
+
+    if (isValid) {
+      setUserId(inputValue);
     } else {
-      alert("Please enter your name");
+      alert("Please enter a valid 12-digit Student ID");
     }
   }
 
@@ -27,12 +31,18 @@ export default function Main() {
       </ol>
 
       <form onSubmit={e => e.preventDefault()}>
-        <input ref={inputRef} className="userid" type="text" placeholder='Username*' />
+        <input 
+          ref={inputRef} 
+          className="userid" 
+          type="text" 
+          placeholder='Enter 12-digit Student ID*' 
+          maxLength={12}
+          required 
+        />
       </form>
 
       <div className='start'>
         <Link className='btn' to={'/quiz'} onClick={startQuiz}>Start Quiz</Link>
-        <Link to="/history" className="btn">View Result History</Link>
       </div>
     </div>
   );

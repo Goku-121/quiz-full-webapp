@@ -1,6 +1,5 @@
 import Question from '../models/questionModel.js';
 import Result from '../models/resultModel.js';
-
 // Get all questions
 export const getQuestions = async (req, res) => {
   try {

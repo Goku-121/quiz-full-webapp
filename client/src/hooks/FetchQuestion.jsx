@@ -1,32 +1,29 @@
-import { useEffect, useState } from "react";
-import { getServerData } from "../helper/helper";
+import { useState, useEffect } from 'react';
+import axiosInstance from '../utils/axiosInstance'; // ✅ USE shared axios instance
 
-export const useFetchQuestion = () => {
-  const [state, setState] = useState({
-    isLoading: false,
-    apiData: [],
-    serverError: null,
-  });
+export default function useQuestions(segment = null) {
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    setState(prev => ({ ...prev, isLoading: true }));
-
-    (async () => {
+    const fetchQuestions = async () => {
       try {
-        const [{ questions, answers }] = await getServerData(
-          `${process.env.REACT_APP_SERVER_HOSTNAME}/api/questions`
-        );
-
-        if (questions.length > 0) {
-          setState({ isLoading: false, apiData: questions, serverError: null });
-        } else {
-          throw new Error("No Question Available");
-        }
-      } catch (error) {
-        setState({ isLoading: false, apiData: [], serverError: error.message || error });
+        const url = segment
+          ? `/questions?segment=${segment}`
+          : `/questions`;
+        const { data } = await axiosInstance.get(url);
+        setQuestions(data);
+      } catch (err) {
+        setError('Failed to fetch questions');
+        console.error('Fetch Questions Error:', err);
+      } finally {
+        setLoading(false);
       }
-    })();
-  }, []);
+    };
 
-  return [state, setState];
-};
+    fetchQuestions();
+  }, [segment]);
+
+  return { questions, loading, error };
+}
