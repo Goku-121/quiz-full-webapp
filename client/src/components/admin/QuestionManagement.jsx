@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import '../../styles/admin.css';
+import { FiArrowLeft } from 'react-icons/fi'; // Import back arrow icon
+import '../../styles/question-management.css';
 
 export default function QuestionManagement() {
   const [questions, setQuestions] = useState([]);
@@ -38,6 +39,10 @@ export default function QuestionManagement() {
     navigate('/admin/questions/new');
   };
 
+  const handleBackToDashboard = () => {
+    navigate('/admin/dashboard');
+  };
+
   if (loading) return (
     <div className="loading-spinner">
       <div className="spinner"></div>
@@ -49,7 +54,13 @@ export default function QuestionManagement() {
 
   return (
     <div className="question-management">
-      <h2>Manage Questions</h2>
+      <div className="header-with-back">
+        <button onClick={handleBackToDashboard} className="back-btn">
+          <FiArrowLeft className="icon" /> Back to Dashboard
+        </button>
+        <h2>Manage Questions</h2>
+      </div>
+      
       <button onClick={handleAddNew} className="btn add-btn">Add New Question</button>
       
       {questions.length === 0 ? (

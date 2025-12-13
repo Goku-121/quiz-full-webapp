@@ -7,8 +7,7 @@ import { useUserContext } from '../../contexts/UserContext';
 export default function ResultTable() {
   const [results, setResults] = useState([]);
   const navigate = useNavigate();
-  const { userId } = useUserContext(); // ✅ Get user ID from context
-
+  const { userId } = useUserContext(); 
   const fetchResults = useCallback(async () => {
     if (!userId) return;
 

@@ -1,15 +1,15 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useUserContext } from '../../contexts/UserContext';
-import '../../styles/quiz.css';
-
+import '../../styles/QuizMain.css'; 
+import quizSection from '../assets/quiz section.jpg'
 export default function Main() {
   const inputRef = useRef(null);
   const { setUserId } = useUserContext();
 
   function startQuiz() {
     const inputValue = inputRef.current?.value;
-    const isValid = /^\d{12}$/.test(inputValue); // ✅ Checks for exactly 12 digits
+    const isValid = /^\d{12}$/.test(inputValue);
 
     if (isValid) {
       setUserId(inputValue);
@@ -19,30 +19,68 @@ export default function Main() {
   }
 
   return (
-    <div className='container'>
-      <h1 className='title text-light'>Quiz Application</h1>
-      
-      <ol>
-        <li>You will be asked 10 questions one after another.</li>
-        <li>10 points is awarded for the correct answer.</li>
-        <li>Each question has three options. You can choose only one option.</li>
-        <li>You can review and change answers before the quiz finishes.</li>
-        <li>The result will be declared at the end of the quiz.</li>
-      </ol>
+    <div className='quiz-main-container'>
+      <div className='quiz-hero-section'>
+        <div className='quiz-hero-content'>
+          <h1>Test Your Knowledge</h1>
+          <p className='hero-subtitle'>Challenge yourself with our interactive quiz</p>
+          
+          <div className='quiz-features'>
+            <div className='feature-card'>
+              <div className='feature-icon'>📝</div>
+              <h3>10 Questions</h3>
+              <p>Carefully crafted to test your understanding</p>
+            </div>
+            <div className='feature-card'>
+              <div className='feature-icon'>⏱️</div>
+              <h3>Timed</h3>
+              <p>Challenge yourself against the clock</p>
+            </div>
+            <div className='feature-card'>
+              <div className='feature-icon'>🏆</div>
+              <h3>Get Certified</h3>
+              <p>Earn a certificate upon completion</p>
+            </div>
+          </div>
+        </div>
+        <div className='quiz-hero-image'>
+          <img src={quizSection} alt="Person taking a quiz" />
+        </div>
+      </div>
 
-      <form onSubmit={e => e.preventDefault()}>
-        <input 
-          ref={inputRef} 
-          className="userid" 
-          type="text" 
-          placeholder='Enter 12-digit Student ID*' 
-          maxLength={12}
-          required 
-        />
-      </form>
+      <div className='quiz-instructions'>
+        <h2>Instructions and Rules for the Quiz</h2>
+        <ol className='instruction-list'>
+          <li>You will be asked 10 questions one after another</li>
+          <li>10 points awarded for each correct answer</li>
+          <li>Each question has multiple options (choose one)</li>
+          <li>Review and change answers before submitting</li>
+          <li>Immediate results with performance analysis</li>
+        </ol>
 
-      <div className='start'>
-        <Link className='btn' to={'/quiz'} onClick={startQuiz}>Start Quiz</Link>
+        <div className='id-input-section'>
+          <h3>Ready to Begin?</h3>
+          <form onSubmit={e => e.preventDefault()}>
+            <input 
+              ref={inputRef}
+              className="student-id-input" 
+              type="text" 
+              placeholder='Enter 12-digit Student ID' 
+              maxLength={12}
+              required 
+            />
+            <p className='input-note'>* Required field for tracking your progress</p>
+          </form>
+
+          <Link 
+            className='start-quiz-btn' 
+            to={'/quiz'} 
+            onClick={startQuiz}
+          >
+            Start Quiz Now
+            <span className='arrow-icon'>→</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

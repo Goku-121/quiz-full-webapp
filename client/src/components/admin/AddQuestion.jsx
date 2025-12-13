@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import '../../styles/AddQuestion.css'; // Import the CSS file
+import '../../styles/AddQuestion.css'; 
 
 export default function AddQuestion() {
   const [question, setQuestion] = useState('');

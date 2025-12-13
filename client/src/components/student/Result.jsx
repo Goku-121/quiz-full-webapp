@@ -5,7 +5,7 @@ import { useUserContext } from '../../contexts/UserContext';
 import '../../styles/result.css';
 
 export default function ResultTable() {
-  const [results, setResults] = useState([]); // Changed from 'data' to 'results'
+  const [results, setResults] = useState([]); 
   const navigate = useNavigate();
   const { userId } = useUserContext();
 

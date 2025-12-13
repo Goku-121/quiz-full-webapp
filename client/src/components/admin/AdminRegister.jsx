@@ -67,62 +67,79 @@ export default function AdminRegister() {
   };
 
   return (
-    <div className="admin-register-container">
-      <h2>Admin Registration</h2>
-      {error && <div className="error-message">{error}</div>}
-      {success && <div className="success-message">{success}</div>}
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Admin ID:</label>
-          <input 
-            type="text" 
-            name="adminID"
-            value={formData.adminID}
-            onChange={handleChange}
-            pattern="\d{11,13}"
-            title="11-13 digit Admin ID"
-            required 
-          />
-        </div>
-        <div className="form-group">
-          <label>Email:</label>
-          <input 
-            type="email" 
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required 
-          />
-        </div>
-        <div className="form-group">
-          <label>Password:</label>
-          <input 
-            type="password" 
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            minLength="8"
-            required 
-          />
-        </div>
-        <div className="form-group">
-          <label>Confirm Password:</label>
-          <input 
-            type="password" 
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            minLength="8"
-            required 
-          />
-        </div>
-        <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Registering...' : 'Register'}
-        </button>
-      </form>
-      <p className="login-link">
-        Already have an account? <span onClick={() => navigate('/admin-login')}>Login here</span>
-      </p>
+    <div className="admin-auth-container">
+      <div className="admin-auth-card">
+        <h2 className="admin-auth-title">Admin Registration</h2>
+        {error && <div className="admin-auth-error">{error}</div>}
+        {success && <div className="admin-auth-success">{success}</div>}
+        
+        <form onSubmit={handleSubmit} className="admin-auth-form">
+          <div className="admin-form-group">
+            <label className="admin-form-label">Admin ID:</label>
+            <input 
+              type="text" 
+              name="adminID"
+              className="admin-form-input"
+              value={formData.adminID}
+              onChange={handleChange}
+              pattern="\d{11,13}"
+              title="11-13 digit Admin ID"
+              required 
+            />
+          </div>
+          
+          <div className="admin-form-group">
+            <label className="admin-form-label">Email:</label>
+            <input 
+              type="email" 
+              name="email"
+              className="admin-form-input"
+              value={formData.email}
+              onChange={handleChange}
+              required 
+            />
+          </div>
+          
+          <div className="admin-form-group">
+            <label className="admin-form-label">Password:</label>
+            <input 
+              type="password" 
+              name="password"
+              className="admin-form-input"
+              value={formData.password}
+              onChange={handleChange}
+              minLength="8"
+              required 
+            />
+          </div>
+          
+          <div className="admin-form-group">
+            <label className="admin-form-label">Confirm Password:</label>
+            <input 
+              type="password" 
+              name="confirmPassword"
+              className="admin-form-input"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              minLength="8"
+              required 
+            />
+          </div>
+          
+          <button 
+            type="submit" 
+            className="admin-auth-btn" 
+            disabled={loading}
+          >
+            {loading ? 'Registering...' : 'Register'}
+          </button>
+        </form>
+        
+        <p className="admin-auth-link">
+          Already have an account?{' '}
+          <span onClick={() => navigate('/admin-login')}>Login here</span>
+        </p>
+      </div>
     </div>
   );
 }
